@@ -49,5 +49,13 @@
     "iOS": {
       "developmentTeam": "ABCDE12345"
     }
+  },
+  "plugins": {
+    "updater": {
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDM0MTJEMEQxOEM4ODBDNTkKUldSWkRJaU0wZEFTTlB6Ty9YUkcxSHI4alRadGlkbGc5bnF6QUY5aDFOODI2L0kxYVBhVE5LeUkK",
+      "endpoints": [
+        "https://github.com/Kepler16f/HGhub/releases/latest/download/latest.json"
+      ]
+    }
   }
 }
