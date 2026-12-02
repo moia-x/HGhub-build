@@ -58,6 +58,28 @@ if grep -F 'localhost:1420' "$ROOT/ios-binary-strings.txt"; then
   exit 1
 fi
 
+# Tauri 的 iOS 打包会把前端资源复制进 .app/assets/。这里用 xcodebuild 直接产出 .app，
+# 绕过了 tauri 的打包步骤，assets/ 会是空目录：WebView 取不到 index.html，
+# 主线程在 run() 里 unwrap 失败 -> abort（表现为白屏闪退）。必须手动补齐。
+GEN_ASSETS="$ROOT/src-tauri/gen/apple/build/assets"
+if [[ ! -s "$APP/assets/index.html" ]]; then
+  echo "[assets] bundle assets missing, restoring from tauri output or dist/"
+  rm -rf "$APP/assets"
+  mkdir -p "$APP/assets"
+  if [[ -s "$GEN_ASSETS/index.html" ]]; then
+    cp -R "$GEN_ASSETS/." "$APP/assets/"
+  else
+    test -s "$ROOT/dist/index.html" || { echo "[assets] dist/index.html not found; run pnpm build first" >&2; exit 1; }
+    cp -R "$ROOT/dist/." "$APP/assets/"
+  fi
+fi
+test -s "$APP/assets/index.html"
+JS=$(grep -o 'assets/index-[A-Za-z0-9_-]*\.js' "$APP/assets/index.html" | head -n 1 || true)
+if [[ -n "$JS" ]]; then
+  test -s "$APP/$JS" || { echo "[assets] entry chunk missing: $APP/$JS" >&2; exit 1; }
+fi
+echo "[assets] files=$(find "$APP/assets" -type f | wc -l) size=$(du -sh "$APP/assets" | cut -f1)"
+
 PACKAGE_DIR=$(mktemp -d)
 mkdir -p "$PACKAGE_DIR/Payload"
 cp -R "$APP" "$PACKAGE_DIR/Payload/"
