@@ -79,11 +79,13 @@ if [[ ! -s "$APP/assets/index.html" ]]; then
   cp -R "$ROOT/dist/." "$APP/assets/"
 fi
 test -s "$APP/assets/index.html"
-JS=$(grep -o 'assets/index-[A-Za-z0-9_-]*\.js' "$APP/assets/index.html" | head -n 1 || true)
-if [[ -n "$JS" ]]; then
-  test -s "$APP/$JS" || { echo "[assets] entry chunk missing: $APP/$JS" >&2; exit 1; }
-fi
-echo "[assets] files=$(find "$APP/assets" -type f | wc -l) size=$(du -sh "$APP/assets" | cut -f1)"
+# index.html 里的 /assets/xxx 是相对 web 根目录的，web 根 = .app/assets/
+for ref in $(grep -o 'assets/[A-Za-z0-9._-]*\.(js|css)' -E "$APP/assets/index.html" | sort -u || true); do
+  test -s "$APP/assets/$ref" || { echo "[assets] referenced file missing: $APP/assets/$ref" >&2; exit 1; }
+done
+ASSET_FILES=$(find "$APP/assets" -type f | wc -l)
+echo "[assets] files=$ASSET_FILES size=$(du -sh "$APP/assets" | cut -f1)"
+test "$ASSET_FILES" -ge 3 || { echo "[assets] too few asset files" >&2; exit 1; }
 
 PACKAGE_DIR=$(mktemp -d)
 mkdir -p "$PACKAGE_DIR/Payload"
@@ -91,4 +93,6 @@ cp -R "$APP" "$PACKAGE_DIR/Payload/"
 IPA="$ROOT/artifacts/HGhub_${VERSION}_ios.ipa"
 (cd "$PACKAGE_DIR" && zip -qr "$IPA" Payload)
 unzip -tq "$IPA"
+unzip -Z1 "$IPA" | grep -E '^Payload/HGhub\.app/assets/index\.html$' >/dev/null
+unzip -Z1 "$IPA" | grep -E '^Payload/HGhub\.app/assets/assets/index-[A-Za-z0-9_-]+\.js$' >/dev/null
 ls -lh "$IPA"
