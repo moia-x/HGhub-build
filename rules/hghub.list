@@ -1,0 +1,22 @@
+# HGhub - Mihomo classical/text rule-provider
+# Source inventory: 2026-11-17; see README.md for scope and evidence.
+# Fixed API origins
+DOMAIN-SUFFIX,huangguoai.com
+DOMAIN-SUFFIX,huangguoai.ai
+# Mirror publishing page (do not match all pages.dev)
+DOMAIN,huang-guo.pages.dev
+# Media CDN and mirror suffixes from repository test samples
+DOMAIN-SUFFIX,drleao.cn
+DOMAIN-SUFFIX,hzjvlo.cn
+DOMAIN-SUFFIX,xxbgwypx.cc
+# Mirror roots from publish.js (rotated 2026-11-17 / 2026-11-27)
+DOMAIN-SUFFIX,fvlelaqt.cc
+DOMAIN-SUFFIX,bmikbxhi.cc
+DOMAIN-SUFFIX,qxeylvrkf.cc
+DOMAIN-SUFFIX,hvgbwwrxd.cc
+# Cover & HLS CDNs observed in live traffic
+DOMAIN-SUFFIX,qnlycc.cn
+DOMAIN-SUFFIX,tjyyjk.cn
+# Update API and release page (shared GitHub infrastructure)
+DOMAIN,api.github.com
+DOMAIN,github.com

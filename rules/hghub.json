@@ -1,0 +1,25 @@
+{
+  "version": 2,
+  "rules": [
+    {
+      "domain": [
+        "huang-guo.pages.dev",
+        "api.github.com",
+        "github.com"
+      ],
+      "domain_suffix": [
+        "huangguoai.com",
+        "huangguoai.ai",
+        "drleao.cn",
+        "hzjvlo.cn",
+        "xxbgwypx.cc",
+        "fvlelaqt.cc",
+        "bmikbxhi.cc",
+        "qxeylvrkf.cc",
+        "hvgbwwrxd.cc",
+        "qnlycc.cn",
+        "tjyyjk.cn"
+      ]
+    }
+  ]
+}

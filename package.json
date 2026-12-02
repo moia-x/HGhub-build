@@ -1,0 +1,54 @@
+{
+  "name": "huangguo-client",
+  "private": true,
+  "version": "1.2.3",
+  "license": "PolyForm-Noncommercial-1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && tsc --project tsconfig.tests.json && vite build",
+    "preview": "vite preview",
+    "test:playback": "node scripts/test-playback.mjs",
+    "test:api-loading": "node scripts/test-api-loading.mjs",
+    "tauri": "tauri",
+    "app:dev": "tauri dev",
+    "app:build": "tauri build",
+    "macos:dev": "tauri dev --config src-tauri/tauri.macos.conf.json",
+    "macos:build": "tauri build --config src-tauri/tauri.macos.conf.json",
+    "macos:build:arm64": "tauri build --config src-tauri/tauri.macos.conf.json --target aarch64-apple-darwin",
+    "macos:build:x64": "tauri build --config src-tauri/tauri.macos.conf.json --target x86_64-apple-darwin",
+    "macos:build:universal": "tauri build --config src-tauri/tauri.macos.conf.json --target universal-apple-darwin",
+    "android:init": "tauri android init",
+    "android:icons": "node scripts/sync-android-icons.mjs",
+    "android:dev": "tauri android dev",
+    "android:build": "tauri android build"
+  },
+  "dependencies": {
+    "@tauri-apps/api": "^2.12.4",
+    "@tauri-apps/plugin-process": "^2.4.0",
+    "@tauri-apps/plugin-updater": "^2.14.1",
+    "clsx": "2.1.1",
+    "dompurify": "3.4.17",
+    "hls.js": "1.6.19",
+    "react": "19.2.6",
+    "react-dom": "19.2.6",
+    "tailwind-merge": "3.4.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "4.1.17",
+    "@tauri-apps/cli": "2.10.1",
+    "@types/node": "22.19.17",
+    "@types/react": "19.2.7",
+    "@types/react-dom": "19.2.3",
+    "@vitejs/plugin-react": "5.1.1",
+    "playwright-core": "1.63.0",
+    "tailwindcss": "4.1.17",
+    "typescript": "5.9.3",
+    "vite": "7.3.2"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild"
+    ]
+  }
+}
